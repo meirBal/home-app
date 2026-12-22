@@ -1,3 +1,7 @@
+## 1.9.2 — 2026-12-22
+- שכחתי סיסמה: מייל אחד בדקה (לחיצה כפולה כבר לא מבטלת את הקישור)
+- previous: v1.9.1 (rollback: scripts/rollback.sh 1.9.1)
+
 ## 1.9.1 — 2026-11-19
 - Recipes: '🕯️ לשבת קודש' collection (181 recipes, also linked from the Shabbat screen); default challah is now airy and not sweet; hafrashat challah note corrected; 3 review fixes
 - previous: v1.9.0 (rollback: scripts/rollback.sh 1.9.0)
