@@ -8,6 +8,8 @@ const he = (fn) => guard(async (e) => {
   try { await fn(e.target); } catch (err) { throw new Error(ERR[err.message] || err.message); }
 });
 
+let recoverAt = 0; // when the last "forgot password" email was sent
+
 export function renderLogin(root, done) {
   let signup = false;
   const form = h('form', { class: 'form card', onsubmit: he(async (f) => {
@@ -30,6 +32,10 @@ export function renderLogin(root, done) {
     h('button', { type: 'button', class: 'ghost', onclick: guard(async () => {
       const email = form.email.value.trim();
       if (!email) return toast('נא להזין קודם את המייל');
+      // one email a minute: a second email cancels the link in the first, and the server allows only a few an hour
+      const wait = Math.ceil((recoverAt + 60000 - Date.now()) / 1000);
+      if (wait > 0) return toast(`כבר נשלח מייל, פתחו את הקישור האחרון שבו (אפשר שוב בעוד ${wait} שניות)`);
+      recoverAt = Date.now();
       await auth.resetEmail(email);
       toast('נשלח מייל לאיפוס סיסמה');
     }) }, 'שכחתי סיסמה'));
